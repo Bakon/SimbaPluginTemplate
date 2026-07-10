@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(wasp-input DESCRIPTION "wasp-input")
+project(simba_plugin DESCRIPTION "simba-plugin")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,11 +11,11 @@ add_library(${PROJECT_NAME} SHARED main.cpp exports.cpp)
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
     set_target_properties(${PROJECT_NAME} PROPERTIES
         PREFIX ""
-        OUTPUT_NAME "wasp-input64")
+        OUTPUT_NAME "simba-plugin64")
 else()
     set_target_properties(${PROJECT_NAME} PROPERTIES
         PREFIX ""
-        OUTPUT_NAME "wasp-input32")
+        OUTPUT_NAME "simba-plugin32")
 endif()
 
 # Platform-specific settings
