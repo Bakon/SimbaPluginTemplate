@@ -2,10 +2,9 @@ use std::ffi::CString;
 use std::os::raw::{c_char, c_int, c_long, c_void};
 use std::ptr;
 
-use windows::core::PCSTR;
 #[cfg(windows)]
 use windows::{
-    core::BOOL,
+    core::{BOOL, PCSTR},
     Win32::{
         Foundation::{HINSTANCE, HMODULE, TRUE},
         System::LibraryLoader::GetProcAddress,
@@ -37,6 +36,11 @@ pub extern "C" fn TestSum(a: c_long, b: c_long) -> c_long {
 }
 
 // Simba plugin helpers, don't touch
+#[no_mangle]
+pub extern "C" fn GetPluginABIVersion() -> c_int {
+    2
+}
+
 #[no_mangle]
 pub extern "C" fn GetFunctionCount() -> c_int {
     PASCAL_EXPORTS.len() as c_int
