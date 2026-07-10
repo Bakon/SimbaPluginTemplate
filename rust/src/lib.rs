@@ -57,7 +57,7 @@ pub extern "C" fn GetFunctionInfo(
     address: *mut *mut c_void,
     definition: *mut *mut c_char,
 ) -> c_int {
-    if index >= GetFunctionCount() {
+    if index < 0 || index >= GetFunctionCount() {
         return -1;
     }
 
@@ -77,7 +77,7 @@ pub extern "C" fn GetTypeInfo(
     typ: *mut *mut c_char,
     definition: *mut *mut c_char,
 ) -> c_int {
-    if index >= GetTypeCount() {
+    if index < 0 || index >= GetTypeCount() {
         return -1;
     }
 
